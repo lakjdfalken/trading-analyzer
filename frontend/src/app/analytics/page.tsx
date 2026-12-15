@@ -217,7 +217,7 @@ export default function AnalyticsPage() {
           title={chart.title}
           subtitle={chart.description}
         >
-          {React.cloneElement(chart.component as React.ReactElement, {
+          {React.cloneElement(chart.component as React.ReactElement<{ height?: number }>, {
             height: 500,
           })}
         </ExpandedChartModal>
