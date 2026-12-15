@@ -46,9 +46,9 @@ function Calendar({
         range_start: "rounded-l-md",
         range_end: "rounded-r-md",
         selected:
-          "[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground [&>button]:focus:bg-primary [&>button]:focus:text-primary-foreground",
+          "[&>button]:bg-primary [&>button]:text-primary-foreground hover:[&>button]:bg-primary hover:[&>button]:text-primary-foreground focus:[&>button]:bg-primary focus:[&>button]:text-primary-foreground",
         range_middle:
-          "[&>button]:!bg-accent [&>button]:!text-accent-foreground",
+          "[&>button]:bg-accent! [&>button]:text-accent-foreground!",
         today:
           "[&:not([aria-selected])>button]:bg-accent [&:not([aria-selected])>button]:text-accent-foreground",
         outside: "text-muted-foreground opacity-50 aria-selected:opacity-30",

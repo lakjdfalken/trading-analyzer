@@ -1,6 +1,201 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-profit: hsl(var(--profit));
+  --color-profit-foreground: hsl(var(--profit-foreground));
+
+  --color-loss: hsl(var(--loss));
+  --color-loss-foreground: hsl(var(--loss-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.3s ease-out;
+  --animate-slide-in-from-top: slide-in-from-top 0.3s ease-out;
+  --animate-pulse-subtle: pulse-subtle 2s ease-in-out infinite;
+
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in-from-top {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes pulse-subtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility text-profit {
+  @apply text-green-500 dark:text-green-400;
+}
+
+@utility text-loss {
+  @apply text-red-500 dark:text-red-400;
+}
+
+@utility bg-profit {
+  @apply bg-green-500/10 dark:bg-green-400/10;
+}
+
+@utility bg-loss {
+  @apply bg-red-500/10 dark:bg-red-400/10;
+}
+
+@utility border-profit {
+  @apply border-green-500/50 dark:border-green-400/50;
+}
+
+@utility border-loss {
+  @apply border-red-500/50 dark:border-red-400/50;
+}
+
+@utility scrollbar-thin {
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted)) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground));
+  }
+}
+
+@utility glass {
+  /* Glass effect for cards */
+  @apply bg-background/80 backdrop-blur-xs;
+}
+
+@utility gradient-text {
+  /* Gradient text */
+  @apply bg-linear-to-r from-primary to-primary/60 bg-clip-text text-transparent;
+}
+
+@utility chart-grid {
+  /* Trading chart grid */
+  background-image:
+    linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@utility animate-in {
+  animation: animate-in 0.2s ease-out;
+}
+
+@utility animate-out {
+  animation: animate-out 0.2s ease-in;
+}
 
 @layer base {
   :root {
@@ -87,87 +282,8 @@
   }
 }
 
-@layer utilities {
-  .text-profit {
-    @apply text-green-500 dark:text-green-400;
-  }
-
-  .text-loss {
-    @apply text-red-500 dark:text-red-400;
-  }
-
-  .bg-profit {
-    @apply bg-green-500/10 dark:bg-green-400/10;
-  }
-
-  .bg-loss {
-    @apply bg-red-500/10 dark:bg-red-400/10;
-  }
-
-  .border-profit {
-    @apply border-green-500/50 dark:border-green-400/50;
-  }
-
-  .border-loss {
-    @apply border-red-500/50 dark:border-red-400/50;
-  }
-
-  /* Scrollbar styling */
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: hsl(var(--muted)) transparent;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: hsl(var(--muted));
-    border-radius: 4px;
-  }
-
-  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(var(--muted-foreground));
-  }
-
-  /* Glass effect for cards */
-  .glass {
-    @apply bg-background/80 backdrop-blur-sm;
-  }
-
-  /* Gradient text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent;
-  }
-
-  /* Trading chart grid */
-  .chart-grid {
-    background-image: linear-gradient(
-        to right,
-        hsl(var(--border)) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-}
-
 /* Animation classes */
 @layer utilities {
-  .animate-in {
-    animation: animate-in 0.2s ease-out;
-  }
-
-  .animate-out {
-    animation: animate-out 0.2s ease-in;
-  }
-
   @keyframes animate-in {
     from {
       opacity: 0;
