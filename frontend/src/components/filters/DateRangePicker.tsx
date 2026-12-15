@@ -236,7 +236,7 @@ export function DateRangePicker({
                 }
                 size="sm"
                 className={cn(
-                  "w-full justify-start text-sm h-8",
+                  "flex w-full justify-start text-sm h-8",
                   selectedPreset === preset.value && "bg-accent",
                 )}
                 onClick={() => handlePresetClick(preset.value)}
