@@ -173,13 +173,10 @@ export default function SettingsPage() {
   React.useEffect(() => {
     const loadPointFactors = async () => {
       try {
-        const response = await fetch("/api/currency/point-factors");
-        if (response.ok) {
-          const data = await response.json();
-          setPointFactors(data.factors || {});
-          setSavedPointFactors(data.factors || {});
-          setPointFactorsLoaded(true);
-        }
+        const factors = await api.getPointFactors();
+        setPointFactors(factors);
+        setSavedPointFactors(factors);
+        setPointFactorsLoaded(true);
       } catch (err) {
         console.error("Failed to load point factors:", err);
         // Set defaults
@@ -330,14 +327,8 @@ export default function SettingsPage() {
 
       // Save point factors to backend
       if (Object.keys(pointFactors).length > 0) {
-        const response = await fetch("/api/currency/point-factors", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(pointFactors),
-        });
-        if (response.ok) {
-          setSavedPointFactors(pointFactors);
-        }
+        await api.updatePointFactors(pointFactors);
+        setSavedPointFactors(pointFactors);
       }
 
       // Update initial values to current (so changes are relative to saved state)
