@@ -39,7 +39,7 @@ export interface ChartCardProps {
 const aspectRatioClasses = {
   square: "aspect-square",
   video: "aspect-video",
-  wide: "aspect-[21/9]",
+  wide: "aspect-21/9",
   auto: "",
 };
 

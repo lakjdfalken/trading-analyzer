@@ -329,7 +329,7 @@ export function MultiAccountCumulativePnLChart({
       {/* Chart */}
       <ResponsiveContainer
         width="100%"
-        height={typeof height === "number" ? height - 30 : height}
+        height={typeof height === "number" ? height - 30 : (height as `${number}%`)}
       >
         <AreaChart
           data={chartData}

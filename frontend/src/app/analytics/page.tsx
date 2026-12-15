@@ -86,7 +86,7 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b border-border bg-card/50 backdrop-blur-xs sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -217,7 +217,7 @@ export default function AnalyticsPage() {
           title={chart.title}
           subtitle={chart.description}
         >
-          {React.cloneElement(chart.component as React.ReactElement, {
+          {React.cloneElement(chart.component as React.ReactElement<{ height?: number }>, {
             height: 500,
           })}
         </ExpandedChartModal>

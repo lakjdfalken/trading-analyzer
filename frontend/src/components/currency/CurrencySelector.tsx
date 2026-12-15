@@ -99,7 +99,7 @@ export function CurrencySelector({
         disabled={isSaving}
         className={cn(
           "flex items-center justify-between gap-2 rounded-md font-medium transition-colors",
-          "focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+          "focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           sizeClasses[size],
           variantClasses[variant],
@@ -161,7 +161,7 @@ function CurrencyOption({
       className={cn(
         "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm",
         "hover:bg-accent hover:text-accent-foreground",
-        "focus:outline-none focus:bg-accent",
+        "focus:outline-hidden focus:bg-accent",
         isSelected && "bg-accent",
       )}
     >
@@ -213,7 +213,7 @@ export function ShowConvertedToggle({ className }: { className?: string }) {
       >
         <div
           className={cn(
-            "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform",
+            "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform",
             showConverted ? "translate-x-4" : "translate-x-0.5",
           )}
         />

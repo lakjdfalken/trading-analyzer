@@ -76,7 +76,7 @@ export function ExpandedChartModal({
       onClick={handleBackdropClick}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-background/80 backdrop-blur-xs" />
 
       {/* Modal */}
       <div

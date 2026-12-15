@@ -249,7 +249,7 @@ export function DateRangePicker({
           {/* Calendar */}
           <div className="p-2">
             <Calendar
-              initialFocus
+              autoFocus
               mode="range"
               defaultMonth={dateRange.from || new Date()}
               selected={{

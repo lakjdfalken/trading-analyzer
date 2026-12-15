@@ -96,8 +96,8 @@ function getBarColor(winRate: number): string {
 
 // Custom tick component for X-axis
 interface CustomXAxisTickProps {
-  x?: number;
-  y?: number;
+  x?: number | string;
+  y?: number | string;
   index?: number;
   payload?: { value: string | number };
   data: WinRateData[];
@@ -135,8 +135,8 @@ function CustomXAxisTick({ x, y, index, payload, data }: CustomXAxisTickProps) {
 
 // Custom tick component for Y-axis (vertical layout)
 interface CustomYAxisTickProps {
-  x?: number;
-  y?: number;
+  x?: number | string;
+  y?: number | string;
   index?: number;
   payload?: { value: string | number };
   data: WinRateData[];
@@ -279,7 +279,7 @@ export function WinRateChart({
               <LabelList
                 dataKey="winRate"
                 position={isVertical ? "right" : "top"}
-                formatter={(value: number) => `${value.toFixed(0)}%`}
+                formatter={(value) => `${Number(value).toFixed(0)}%`}
                 fill="hsl(var(--foreground))"
                 fontSize={11}
                 fontWeight={500}

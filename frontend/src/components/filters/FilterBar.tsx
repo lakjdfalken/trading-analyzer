@@ -160,7 +160,7 @@ export function FilterBar({
             </div>
             <div className="p-3">
               <Calendar
-                initialFocus
+                autoFocus
                 mode="range"
                 defaultMonth={dateRange.from}
                 selected={{ from: dateRange.from, to: dateRange.to }}

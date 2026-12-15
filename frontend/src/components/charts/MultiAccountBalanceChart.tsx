@@ -195,7 +195,7 @@ function AccountSelector({
         <span className="truncate">{getDisplayText()}</span>
         <ChevronDown
           className={cn(
-            "h-4 w-4 opacity-50 transition-transform flex-shrink-0",
+            "h-4 w-4 opacity-50 transition-transform shrink-0",
             isOpen && "rotate-180",
           )}
         />
