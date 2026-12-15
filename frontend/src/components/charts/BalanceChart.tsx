@@ -12,7 +12,7 @@ import {
   ReferenceLine,
 } from "recharts";
 import { format } from "date-fns";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatAxisValue, formatCurrency } from "@/lib/utils";
 
 export interface BalanceDataPoint {
   date: string | Date;
@@ -213,7 +213,7 @@ export function BalanceChart({
             tickLine={false}
             tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
             tickMargin={8}
-            tickFormatter={(value) => formatCurrency(value, currency)}
+            tickFormatter={formatAxisValue}
             width={80}
           />
 
