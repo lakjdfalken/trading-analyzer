@@ -3,12 +3,15 @@ const nextConfig = {
   reactStrictMode: true,
   output: "export",
   trailingSlash: true,
+  // Don't generate AGENTS.md / upgrade instructions when running next dev
+  agentRules: false,
   images: {
     unoptimized: true,
     domains: [],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "recharts"],
+    agentUpgrade: false,
   },
   turbopack: {
     root: __dirname,
