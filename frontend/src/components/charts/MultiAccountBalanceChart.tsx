@@ -13,7 +13,7 @@ import {
   Legend,
 } from "recharts";
 import { format } from "date-fns";
-import { cn } from "@/lib/utils";
+import { cn, formatAxisValue } from "@/lib/utils";
 import { useCurrencyStore } from "@/store/currency";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Check } from "lucide-react";
@@ -572,9 +572,7 @@ export function MultiAccountBalanceChart({
               tickLine={false}
               tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
               tickMargin={8}
-              tickFormatter={(value) =>
-                displayCurrency ? formatAmount(value, displayCurrency) : value
-              }
+              tickFormatter={formatAxisValue}
               width={80}
             />
 

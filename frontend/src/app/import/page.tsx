@@ -229,11 +229,7 @@ export default function ImportPage() {
   // Export transactions
   const handleExport = async () => {
     try {
-      const url = selectedAccountId
-        ? `/api/import/export?accountId=${selectedAccountId}`
-        : `/api/import/export`;
-
-      window.open(url, "_blank");
+      window.open(api.getTransactionsExportUrl(selectedAccountId), "_blank");
     } catch (err) {
       setError("Failed to start export");
     }

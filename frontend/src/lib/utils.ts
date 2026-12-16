@@ -51,6 +51,20 @@ export function formatCompactNumber(
   }).format(value);
 }
 
+/**
+ * Short label for chart value axes (e.g. 187.7K, -2.1M), matching the
+ * P&L charts, so labels fit the fixed axis width.
+ */
+export function formatAxisValue(value: number): string {
+  if (Math.abs(value) >= 1000000) {
+    return `${(value / 1000000).toFixed(1)}M`;
+  }
+  if (Math.abs(value) >= 1000) {
+    return `${(value / 1000).toFixed(1)}K`;
+  }
+  return value.toFixed(0);
+}
+
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }

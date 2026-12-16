@@ -5,7 +5,15 @@
  * No direct fetch() calls in components.
  */
 
-const API_BASE = "";
+// In production the FastAPI server serves this static build, so API calls
+// stay relative. `next dev` runs on its own port with no proxy, so point it
+// at the API server from NEXT_PUBLIC_API_URL (frontend/.env.local). The
+// NODE_ENV check keeps that URL out of release builds, which also read
+// .env.local.
+const API_BASE =
+  process.env.NODE_ENV === "development"
+    ? (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000")
+    : "";
 
 // Types
 export interface DateRange {
@@ -263,6 +271,25 @@ export async function updateSettings(settings: Settings): Promise<void> {
     showConverted: settings.showConverted,
     spreadCostValidFrom: settings.spreadCostValidFrom,
   });
+}
+
+export async function getPointFactors(): Promise<Record<string, number>> {
+  const response = await apiFetch<{ factors?: Record<string, number> }>(
+    "/api/currency/point-factors",
+  );
+  return response.factors || {};
+}
+
+export async function updatePointFactors(
+  factors: Record<string, number>,
+): Promise<void> {
+  await apiPut("/api/currency/point-factors", factors);
+}
+
+/** URL that downloads transactions as CSV (opened in a new tab). */
+export function getTransactionsExportUrl(accountId?: number | null): string {
+  const query = accountId ? `?accountId=${accountId}` : "";
+  return `${API_BASE}/api/import/export${query}`;
 }
 
 // ============================================================================

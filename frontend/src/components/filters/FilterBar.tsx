@@ -151,7 +151,7 @@ export function FilterBar({
                   key={preset.label}
                   variant="ghost"
                   size="sm"
-                  className="w-full justify-start text-sm"
+                  className="flex w-full justify-start text-sm"
                   onClick={() => handlePresetClick(preset.days)}
                 >
                   {preset.label}
